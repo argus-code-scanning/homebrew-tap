@@ -43,14 +43,17 @@ brew update && brew upgrade argus-scan
 
 The formula installs argus-scan from PyPI into its own virtualenv. Homebrew's own `pydantic`, `cryptography` and `rpds-py` are used, so no Rust toolchain is needed; the formula therefore uses `python@3.14`, the Python those are built for.
 
-To update for a new release:
+**New releases are picked up automatically.** The *Update argus-scan* workflow runs every day at 06:40 UTC. Once a new argus-scan on PyPI is more than 24 hours old (Homebrew won't resolve newer uploads), it updates the formula and its Python resources, builds from source, runs `brew test` and `brew audit --strict --online` on macOS, and commits to `main` only if all of that passes. To run it now, use *Actions → Update argus-scan → Run workflow* (optionally with a version).
+
+By hand, the same steps are:
 
 ```bash
-brew bump-formula-pr --url <sdist url> --sha256 <sha256> argus-code-scanning/tap/argus-scan
+python3 .github/scripts/update_formula.py set-version 0.13.1
 brew update-python-resources argus-code-scanning/tap/argus-scan
+python3 .github/scripts/update_formula.py fix-resources
 brew install --build-from-source argus-code-scanning/tap/argus-scan
 brew test argus-code-scanning/tap/argus-scan
 brew audit --strict --online argus-code-scanning/tap/argus-scan
 ```
 
-`update-python-resources` only resolves packages uploaded more than a day ago, so run it the day after a PyPI release. `tree-sitter-typescript` comes from its GitHub release because the 0.23.2 sdist on PyPI is missing `tree_sitter/parser.h`.
+`fix-resources` swaps PyPI sdists that can't be built from source for the project's GitHub release (`tree-sitter-typescript` 0.23.2 is missing `tree_sitter/parser.h`); it does nothing once a fixed sdist is on PyPI.

@@ -1,0 +1,80 @@
+# Keeps Formula/argus-scan.rb on the newest argus-scan release.
+#
+# Homebrew only resolves PyPI packages uploaded more than a day ago, so this runs daily and
+# picks up a release once it is 24 hours old. Every update is built from source, tested and
+# audited on macOS in the same job, then committed to main; nothing is committed if any step
+# fails. Run it by hand from the Actions tab with an explicit version if needed.
+name: Update argus-scan
+
+on:
+  schedule:
+    - cron: "40 6 * * *" # daily, 06:40 UTC
+  workflow_dispatch:
+    inputs:
+      version:
+        description: argus-scan version (default newest release older than 24 hours)
+        required: false
+
+permissions: {}
+
+concurrency:
+  group: update-argus-scan
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash -xeuo pipefail {0}
+
+jobs:
+  update:
+    runs-on: macos-26
+    permissions:
+      contents: write
+    steps:
+      - name: Set up Homebrew
+        id: set-up-homebrew
+        uses: Homebrew/actions/setup-homebrew@61b401267256bb9c047d6d1481b176d5772a0ba7 # 2026.11.23.1
+
+      - name: Set up git
+        uses: Homebrew/actions/git-user-config@61b401267256bb9c047d6d1481b176d5772a0ba7 # 2026.11.23.1
+
+      - name: Find the release to package
+        id: release
+        env:
+          REQUESTED: ${{ inputs.version }}
+        run: |
+          cd "$(brew --repository argus-code-scanning/tap)"
+          if [ -n "$REQUESTED" ]; then version="$REQUESTED"; else version="$(python3 .github/scripts/update_formula.py next)"; fi
+          echo "current=$(python3 .github/scripts/update_formula.py current)" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Update the formula
+        if: steps.release.outputs.version != ''
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          cd "$(brew --repository argus-code-scanning/tap)"
+          python3 .github/scripts/update_formula.py set-version "$VERSION"
+          brew update-python-resources argus-code-scanning/tap/argus-scan
+          python3 .github/scripts/update_formula.py fix-resources
+          brew style argus-code-scanning/tap
+          git diff --stat
+
+      - name: Build, test and audit
+        if: steps.release.outputs.version != ''
+        run: |
+          brew install --build-from-source argus-code-scanning/tap/argus-scan
+          brew test argus-code-scanning/tap/argus-scan
+          brew audit --strict --online argus-code-scanning/tap/argus-scan
+
+      - name: Commit
+        if: steps.release.outputs.version != ''
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+          CURRENT: ${{ steps.release.outputs.current }}
+        run: |
+          cd "$(brew --repository argus-code-scanning/tap)"
+          git add Formula/argus-scan.rb
+          if git diff --cached --quiet; then echo "Formula already up to date"; exit 0; fi
+          git commit -m "argus-scan $VERSION" -m "Updated from $CURRENT by the update-argus-scan workflow: built from source, brew test and brew audit --strict --online passed on macOS."
+          git push origin HEAD:main
