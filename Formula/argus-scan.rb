@@ -3,8 +3,8 @@ class ArgusScan < Formula
 
   desc "Security scanner for code, dependencies, secrets, IaC and AI-built apps"
   homepage "https://github.com/argus-code-scanning/argus-codescan-mcp"
-  url "https://files.pythonhosted.org/packages/91/fa/8943f9505161ebe9e6822362e0bbf58d333ddb3a1d67c2f19fff2f7db0b5/argus_scan-0.13.0.tar.gz"
-  sha256 "2d543e4ba3ed28310a733af36d237a93dfea7eae1598e50347dcd80ea648c149"
+  url "https://files.pythonhosted.org/packages/02/30/4be6ced84e7aee1f32d03e40d19856865a72fb130fe67e0174c0a577fd90/argus_scan-0.14.0.tar.gz"
+  sha256 "b297b406316f8b151859b207ab121c77b8b3c791d7aec2e979d244e9365ace6d"
   license "MIT"
 
   # Prebuilt by Homebrew, so installing needs no Rust toolchain.
@@ -26,8 +26,8 @@ class ArgusScan < Formula
   end
 
   resource "argus-languages" do
-    url "https://files.pythonhosted.org/packages/a0/b8/a4cdd72f595a04744a6f7e31ea02d271f2cdb036e210b8617425e4d44530/argus_languages-0.11.0.tar.gz"
-    sha256 "6b1697f3086fa9cba5a9a808585d8ab956a2e1c8078033c6112ae31e139bafbf"
+    url "https://files.pythonhosted.org/packages/b6/18/c196695aead3cc709d7cbcc8202898e729d2f6822fe419512d98cac01454/argus_languages-0.12.0.tar.gz"
+    sha256 "b27773f288916c11e7e90e30b83f7b625df465cddfd214e52004ffd52c8ff62f"
   end
 
   resource "attrs" do
@@ -61,8 +61,8 @@ class ArgusScan < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
+    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
   end
 
   resource "jsonschema" do
@@ -81,8 +81,8 @@ class ArgusScan < Formula
   end
 
   resource "pydantic-settings" do
-    url "https://files.pythonhosted.org/packages/59/28/227c843eedd29bd78e132e5aafa420d83154b10465c312f9c21ff2eaf77d/pydantic_settings-2.16.3.tar.gz"
-    sha256 "10e36f616623ebb586c05ca3d3cd22927146869db413d4f14c20c514442a1337"
+    url "https://files.pythonhosted.org/packages/5b/4f/bc9ffaa137ad0f0b0391632531e089cb0a6cfc879d7ef3185cfc00af60ab/pydantic_settings-2.16.4.tar.gz"
+    sha256 "673acf91cd87e608bdebb9fe45796ba643714357299f9484642d5601b145b508"
   end
 
   resource "pyjwt" do
@@ -136,8 +136,8 @@ class ArgusScan < Formula
   end
 
   resource "uvicorn" do
-    url "https://files.pythonhosted.org/packages/da/34/30e9280707135d2cfc589dfff3cb796bd07a3aeb1a3e415ba09dd89d7bb4/uvicorn-0.54.0.tar.gz"
-    sha256 "a2e33cbfaa0306f8e6b0c13e0cb89d7d7a2da3e62b90c66e18c33d9807b28620"
+    url "https://files.pythonhosted.org/packages/60/32/ed1b49f4eca183639f1048bc48494c8e24386c865dce1357cd108d5871ea/uvicorn-0.55.0.tar.gz"
+    sha256 "b65ae5f0f30cdcbc26a104b93d7d19723aa5f46fec3915a6c247d5795449331c"
   end
 
   def install
