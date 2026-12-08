@@ -72,9 +72,15 @@ jobs:
         env:
           VERSION: ${{ steps.release.outputs.version }}
           CURRENT: ${{ steps.release.outputs.current }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           cd "$(brew --repository argus-code-scanning/tap)"
           git add Formula/argus-scan.rb
           if git diff --cached --quiet; then echo "Formula already up to date"; exit 0; fi
           git commit -m "argus-scan $VERSION" -m "Updated from $CURRENT by the update-argus-scan workflow: built from source, brew test and brew audit --strict --online passed on macOS."
-          git push origin HEAD:main
+          # The tap was cloned by Homebrew, not actions/checkout, so it has no credentials:
+          # push with this job's token (contents: write), passed as a header, never in the URL.
+          set +x
+          auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" \
+            push "https://github.com/${GITHUB_REPOSITORY}.git" HEAD:main
