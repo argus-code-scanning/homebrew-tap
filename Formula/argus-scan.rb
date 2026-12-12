@@ -3,8 +3,8 @@ class ArgusScan < Formula
 
   desc "Security scanner for code, dependencies, secrets, IaC and AI-built apps"
   homepage "https://github.com/argus-code-scanning/argus-codescan-mcp"
-  url "https://files.pythonhosted.org/packages/72/8b/63097a0138608ac61e5948e23d314ec2c5ba8a3daa835b2dd8d075d5a862/argus_scan-0.16.2.tar.gz"
-  sha256 "b329e1ec0343f2bcc8b96520709ea195d2e8e18be6fefb3f5d7f95294d7a650b"
+  url "https://files.pythonhosted.org/packages/77/e5/c38cc3c4d2b2138687166d493f1ebaa1cb65df1ca24b7c8a511227849f43/argus_scan-0.17.0.tar.gz"
+  sha256 "09e2eefc0bcd5175a1099c30fc62fe689944563ae595b6e6b671cc95613b402f"
   license "MIT"
 
   # Prebuilt by Homebrew, so installing needs no Rust toolchain.
@@ -26,8 +26,8 @@ class ArgusScan < Formula
   end
 
   resource "argus-languages" do
-    url "https://files.pythonhosted.org/packages/84/ee/0f62e8ddaf9d670593565f49418551af6e2716e285caa62d889305707988/argus_languages-0.14.1.tar.gz"
-    sha256 "9782e504c673947e69a290b9dbb9243ee424144c3d35a56c55da4099df2bd8f7"
+    url "https://files.pythonhosted.org/packages/44/e7/b0bf4eff550aeaa8ecfdc99196852bc32d364bc5b44d2831b31db72441b4/argus_languages-0.14.2.tar.gz"
+    sha256 "0cbd9310d2cca73fd056d6fac3887de61393c45e8dae22c5254bed1848fc9e2a"
   end
 
   resource "attrs" do
@@ -56,8 +56,8 @@ class ArgusScan < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
-    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "jsonschema" do
